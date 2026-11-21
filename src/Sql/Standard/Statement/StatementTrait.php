@@ -28,9 +28,9 @@ trait StatementTrait
     use DbProxyTrait;
 
     /**
-     * @var bool
+     * @var bool|null
      */
-    protected bool $setCharset = false;
+    protected bool|null $setCharset = null;
 
     /**
      * Check if utf8mb4 might be needed
@@ -42,7 +42,7 @@ trait StatementTrait
     public function setUtf8mb4(string $create): void
     {
         // possible false positive
-        if (!$this->setCharset && preg_match('~\butf8mb4~i', $create)) {
+        if ($this->setCharset === null && preg_match('~\butf8mb4~i', $create)) {
             $this->setCharset = true;
         }
     }
@@ -54,7 +54,12 @@ trait StatementTrait
      */
     public function getCharsetQuery(): string
     {
-        return !$this->setCharset ? '' : 'SET NAMES ' . $this->_engine()->charset() . ";\n\n";
+        if (!$this->setCharset) { // False or null
+            return '';
+        }
+
+        $this->setCharset = false;
+        return 'SET NAMES ' . $this->_engine()->charset();
     }
 
     /**
