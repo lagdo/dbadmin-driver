@@ -63,6 +63,16 @@ trait StatementTrait
     }
 
     /**
+     * Reset the charset value.
+     *
+     * @return void
+     */
+    public function resetCharset(): void
+    {
+        $this->setCharset = null;
+    }
+
+    /**
      * Get escaped table name
      *
      * @param string $idf
@@ -92,7 +102,7 @@ trait StatementTrait
     /**
      * Escape column key used in where()
      *
-     * @param string
+     * @param string $key
      *
      * @return string
      */

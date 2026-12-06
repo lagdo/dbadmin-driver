@@ -24,6 +24,13 @@ interface StatementInterface
     public function getCharsetQuery(): string;
 
     /**
+     * Reset the charset value.
+     *
+     * @return void
+     */
+    public function resetCharset(): void;
+
+    /**
      * Get escaped table name
      *
      * @param string $idf
